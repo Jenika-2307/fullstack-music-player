@@ -154,7 +154,7 @@ const Signup = () => {
           <button
             className="signup-btn-submit"
             disabled={isLoading}
-            type="onsubmit"
+            type="submit"
           >
             <span>{isLoading ? "Signing Up..." : "Signup"}</span>
           </button>

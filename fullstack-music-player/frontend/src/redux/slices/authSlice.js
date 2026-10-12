@@ -14,10 +14,15 @@ const authSlice = createSlice({
   reducers: {
 
     // Start loading
-    setLoading: (state) => {
-      state.isLoading = true;
+    
+    setLoading: (state, action) => {
+      state.isLoading = action.payload;
+
+      if (action.payload) {
       state.error = null;
+      }
     },
+
 
     // Set user after successful login/register
     setUser: (state, action) => {

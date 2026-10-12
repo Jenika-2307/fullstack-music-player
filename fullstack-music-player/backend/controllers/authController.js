@@ -63,9 +63,12 @@ const token=createToken(user._id);
     },
     token,
 });
-    }catch(error){
-        console.error("Signup not successfully");
-        res.status(500).json({message:"Signup Error"});
+    }catch (error) {
+    console.error("Signup error:", error);
+
+    return res.status(500).json({
+        message: error.message || "Signup Error"
+    });
     }
 };
 
